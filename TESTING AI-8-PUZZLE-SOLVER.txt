@@ -1,0 +1,108 @@
+AI 8-Puzzle Solver -- Testing Report
+
+1. Project Overview
+
+This report records the test results for the Breadth-First Search (BFS),
+Depth-First Search (DFS), and A\* search algorithms implemented in the
+AI 8-Puzzle Solver.
+
+2. Testing Environment
+
+-   Operating system: Windows
+-   Python version:3.14.11
+-   Project file:`solver.py`
+-   External libraries:None required, according to the project
+    README.
+
+ 3. Test Case
+
+All three algorithms were tested using the same starting puzzle:
+
+``` text
+1 2 3
+4 _ 6
+7 5 8
+
+
+The input entered into the program was:
+
+``` text
+1 2 3 4 0 6 7 5 8
+```
+
+The goal state reached by the solver was:
+
+``` text
+1 2 3
+4 5 6
+7 8 _
+```
+
+ 4. Test Results
+
+  -----------------------------------------------------------------------
+  Measurement                   BFS                DFS                A\*
+  -------------- ------------------ ------------------ ------------------
+  Nodes explored                  9            146,500                  3
+
+  Execution time   0.000831 seconds   0.537413 seconds   0.000331 seconds
+
+  Solution depth            2 moves           30 moves            2 moves
+
+  Test status                Passed             Passed             Passed
+  -----------------------------------------------------------------------
+
+
+
+
+ 5. Observations
+
+
+ Breadth-First Search (BFS)
+
+BFS reached the goal state in 2 moves after exploring 9 nodes. It
+returned a shortest solution for this test case.
+
+Depth-First Search (DFS)
+
+DFS reached the goal state after 30 moves and explored 146,500 nodes. It
+found a valid solution, but the solution was longer and the recorded
+execution time was greater than BFS and A\* for this test case.
+
+ A\* Search
+
+A\* reached the goal state in 2 moves after exploring 3 nodes. It had
+the lowest recorded execution time and explored the fewest nodes for
+this test case.
+
+6. Conclusion
+
+All three implemented algorithms successfully solved the test puzzle.
+For this particular input, A\* was the most efficient according to the
+recorded number of nodes explored and execution time. BFS also found a
+shortest solution, while DFS found a longer solution after exploring
+substantially more nodes.
+
+These measurements describe one test run on one puzzle. Execution times
+can vary between runs and computers, and the results should not be
+treated as a general performance ranking for every possible puzzle.
+
+ 7. Reproducing the Test
+
+From the project folder, run:
+
+``` bash
+py solver.py
+```
+
+Enter the puzzle:
+
+``` text
+1 2 3 4 0 6 7 5 8
+```
+
+Choose: - `1` for BFS - `2` for DFS - `3` for A\*
+
+Record the nodes explored, execution time, and solution depth shown by
+the program.
+
